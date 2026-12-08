@@ -1,0 +1,42 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "ml-arena": {
+      "name": "ML Arena",
+      "env": [
+        "ML_ARENA_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://vllm-lm.spkuan.cc/v1"
+      },
+      "models": {
+        "qwen4-35b-a3b": {
+          "name": "qwen4-35b-a3b",
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "cost": {
+            "input": 0,
+            "output": 0
+          },
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        }
+      }
+    }
+  }
+}
